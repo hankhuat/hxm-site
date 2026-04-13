@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIO × Hân · Tháng 4, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF8F4;
+    --warm-dark: #2C2416;
+    --warm-mid: #5C4F3F;
+    --warm-light: #9C8E78;
+    --amber: #C4873A;
+    --amber-light: #F0C070;
+    --amber-bg: #FFF9F0;
+    --border: #E8E0D0;
+    --border-light: #F0EAE0;
+    --rio-black: #1A1A1A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--warm-dark);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--rio-black);
+    width: 0%;
+    z-index: 100;
+    transition: width 0.1s linear;
+  }
+
+  /* Nav dots */
+  .nav-dots {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 99;
+  }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none; padding: 0;
+  }
+
+  .nav-dot.active {
+    background: var(--rio-black);
+    transform: scale(1.4);
+  }
+
+  @media (max-width: 600px) { .nav-dots { display: none; } }
+
+  .wrapper {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rio-black);
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(28px, 7vw, 38px);
+    line-height: 1.2;
+    color: var(--warm-dark);
+    margin-bottom: 20px;
+  }
+
+  .header h1 em { font-style: italic; color: var(--amber); }
+
+  .disclaimer {
+    font-size: 13px;
+    color: var(--warm-light);
+    line-height: 1.7;
+    padding: 16px 20px;
+    border-left: 2px solid var(--border);
+    font-style: italic;
+  }
+
+  /* ── Section ── */
+  .section { padding: 56px 0 0; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rio-black);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(20px, 5vw, 24px);
+    color: var(--warm-dark);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  p {
+    color: var(--warm-mid);
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  p em { color: var(--warm-dark); font-style: italic; }
+
+  strong { font-weight: 500; color: var(--warm-dark); }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 40px 0 0;
+  }
+
+  /* ── Greeting ── */
+  .greeting {
+    padding: 28px 24px;
+    background: var(--amber-bg);
+    border-left: 3px solid var(--warm-dark);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .greeting p { margin-bottom: 12px; color: var(--warm-mid); font-size: 15px; line-height: 1.85; }
+  .greeting p:last-child { margin-bottom: 0; }
+
+  /* ── Scenario box (nền tối) ── */
+  .scenario {
+    background: var(--warm-dark);
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin: 28px 0;
+  }
+
+  /* QUAN TRỌNG: label trên nền tối phải dùng màu sáng */
+  .scenario .scenario-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber-light) !important;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .scenario p {
+    color: #B8A88A;
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 12px;
+  }
+
+  .scenario p:last-child { margin-bottom: 0; }
+
+  .scenario strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  /* ── Pullquote ── */
+  .pullquote {
+    border-left: 3px solid var(--rio-black);
+    padding: 16px 20px;
+    margin: 24px 0;
+    background: var(--amber-bg);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .pullquote strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--warm-dark);
+    margin-bottom: 8px;
+  }
+
+  .pullquote p { font-size: 14px; color: var(--warm-mid); margin: 0; }
+
+  /* ── Agent visual ── */
+  .agent-visual {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin: 24px 0;
+    text-align: center;
+  }
+
+  .agent-visual-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-light);
+    margin-bottom: 20px;
+  }
+
+  .person-hub {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .person-icon {
+    width: 52px; height: 52px;
+    background: var(--warm-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .person-name { font-size: 12px; font-weight: 500; color: var(--warm-dark); }
+  .person-role { font-size: 11px; color: var(--warm-light); }
+
+  .connector {
+    width: 1px; height: 20px;
+    background: linear-gradient(to bottom, var(--rio-black), #888);
+    margin: 0 auto 16px;
+    position: relative;
+  }
+
+  .connector::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: -3px;
+    width: 7px; height: 7px;
+    border-right: 1.5px solid var(--rio-black);
+    border-bottom: 1.5px solid var(--rio-black);
+    transform: rotate(45deg);
+  }
+
+  .agents-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .agent-tag {
+    padding: 6px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    border: 1px solid;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot-tag { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.5; }
+
+  .tag-content { background: #FFF3E0; border-color: #F0C070; color: #7A4F1A; }
+  .tag-design  { background: #F0F4FF; border-color: #C0CEFF; color: #2A3A8A; }
+  .tag-data    { background: #F0FFF4; border-color: #90D4A8; color: #1A5A30; }
+  .tag-ops     { background: #FFF0F0; border-color: #F0B0B0; color: #7A1A1A; }
+  .tag-research{ background: #F5F0FF; border-color: #C8B0F0; color: #4A2A7A; }
+  .tag-comms   { background: #F0FAFA; border-color: #90D0D0; color: #1A5A5A; }
+  .tag-more    { background: #F5F2ED; border-color: #E0D8CC; color: var(--warm-light); font-style: italic; }
+
+  .agent-caption {
+    font-size: 12px;
+    color: var(--warm-light);
+    margin-top: 16px;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ── Warning note ── */
+  .warning-note {
+    background: #FFF8F0;
+    border: 1px solid #F0C070;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  .warning-note p { font-size: 14px; color: #7A4F1A; margin: 0; }
+
+  /* ── Role blocks ── */
+  .role-block {
+    margin: 28px 0;
+    padding: 28px 24px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+
+  .role-number {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rio-black);
+    margin-bottom: 8px;
+  }
+
+  .role-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--warm-dark);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .role-tag {
+    display: inline-block;
+    font-size: 10px;
+    color: var(--warm-light);
+    background: #F5F2ED;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 3px 10px;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  /* ── Options ── */
+  .options { margin: 20px 0 0; display: flex; flex-direction: column; gap: 12px; }
+
+  .option-item {
+    padding: 16px 18px;
+    background: var(--cream);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+  }
+
+  .option-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--rio-black);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .option-item p { font-size: 13px; color: var(--warm-mid); margin: 0; line-height: 1.7; }
+
+  /* ── Constraints ── */
+  .constraint-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .constraint-item {
+    background: #F5F2ED;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .constraint-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .constraint-text { font-size: 12px; color: var(--warm-mid); line-height: 1.5; }
+
+  /* ── Closing ── */
+  .closing {
+    padding: 40px 0 0;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  .closing p { font-size: 15px; line-height: 1.9; margin-bottom: 16px; }
+
+  .closing-final {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--amber);
+    margin-top: 24px;
+    margin-bottom: 8px;
+    display: block;
+    line-height: 1.6;
+  }
+
+  .sign-name {
+    margin-top: 28px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--amber);
+  }
+
+  .sign-off {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-light);
+    font-size: 11px;
+    color: var(--warm-light);
+    text-align: center;
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav class="nav-dots" id="navDots">
+  <button class="nav-dot active" title="Lời mở"></button>
+  <button class="nav-dot" title="Tầm nhìn"></button>
+  <button class="nav-dot" title="Vai trò"></button>
+  <button class="nav-dot" title="Cách làm việc"></button>
+  <button class="nav-dot" title="Lời kết"></button>
+</nav>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">RIO × Hân · Tháng 4, 2026</div>
+    <h1>Cùng nhau nhìn về<br><em>một phiên bản RIO</em><br>khác hơn</h1>
+    <div class="disclaimer">Mail này chỉ mang tính minh họa cho các khái niệm. Toàn bộ những giả định chỉ mang tính gọi tên tạm thời — chúng ta chưa quyết định gì cả. Chỉ đang cùng nhau nhìn xem nếu AI Transformation đến thì chúng ta có đang hình dung ra tương lai làm việc giống nhau không.</div>
+  </div>
+
+  <!-- Lời mở -->
+  <div class="section" id="s0">
+    <div class="section-label">Lời mở</div>
+    <div class="greeting">
+      <p>Anh Tùng và cả team,</p>
+      <p>Cảm ơn anh đã phản hồi và chia sẻ. Nghe xong em thấy nhẹ hơn — vì ít nhất chúng ta đang nhìn về cùng một hướng rồi.</p>
+      <p>Ở mail này em không định thuyết phục thêm gì nữa. Chỉ muốn vẽ rõ hơn cái em đang hình dung — để mọi người đọc xong tự hỏi: <em>mình đang hình dung giống hay khác?</em> Và nếu giống, thì bước tiếp theo trông như thế nào.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Tầm nhìn -->
+  <div class="section" id="s1">
+    <div class="section-label">Tầm nhìn</div>
+    <h2>Mô hình Hân đang hướng đến</h2>
+
+    <div class="scenario">
+      <span class="scenario-label">Thử hình dung · RIO 2–3 năm tới</span>
+      <p>Mỗi người trong team thức dậy, mở máy lên — và thay vì bắt đầu bằng việc tự làm từng task một, họ bắt đầu bằng việc <strong>điều phối</strong>.</p>
+      <p>Content đã được draft xong đêm qua bởi Content Agent. Data report đã chạy tự động. Comms Agent đã sort mail và flag những gì cần quyết định của người thật.</p>
+      <p>Người thật chỉ cần nhìn vào, chọn, approve, điều chỉnh — rồi đi làm những thứ <strong>chỉ con người mới làm được</strong>.</p>
+    </div>
+
+    <div class="pullquote">
+      <strong>Từ "tôi làm việc" sang "tôi điều phối"</strong>
+      <p>Tự dưng ai cũng sẽ trở thành sếp — boss của không chỉ 1-2 người mà hàng chục, hàng trăm nhân viên Agent làm việc 24/24, không than mệt, không xin nghỉ phép.</p>
+    </div>
+
+    <div class="agent-visual">
+      <div class="agent-visual-label">Model · AI-First · Agent-First</div>
+      <div class="person-hub">
+        <div class="person-icon">👤</div>
+        <div class="person-name">Nhân viên RIO</div>
+        <div class="person-role">Người điều phối</div>
+      </div>
+      <div class="connector"></div>
+      <div class="agents-wrap">
+        <div class="agent-tag tag-content"><span class="dot-tag"></span>Content Agent</div>
+        <div class="agent-tag tag-design"><span class="dot-tag"></span>Design Agent</div>
+        <div class="agent-tag tag-data"><span class="dot-tag"></span>Data Agent</div>
+        <div class="agent-tag tag-ops"><span class="dot-tag"></span>Ops Agent</div>
+        <div class="agent-tag tag-research"><span class="dot-tag"></span>Research Agent</div>
+        <div class="agent-tag tag-comms"><span class="dot-tag"></span>Comms Agent</div>
+        <div class="agent-tag tag-more"><span class="dot-tag"></span>5–100 agents tùy bộ phận</div>
+      </div>
+      <div class="agent-caption">Mỗi nhân viên: 5–50 agents · Toàn công ty: 200–500 agents cùng lúc</div>
+    </div>
+
+    <p>Nghe có vẻ xa — nhưng thật ra không xa lắm đâu. Điều duy nhất đứng giữa RIO hiện tại và RIO đó là: <strong>chúng ta có sẵn sàng ngồi xuống vẽ bản đồ không?</strong></p>
+
+    <div class="warning-note">
+      <p>Đây là cơ hội mà cũng là con dao 2 lưỡi. Nếu AI được đưa vào mà không có triết lý, không có training, không có rule về safety — thì đó là cách nhanh nhất để làm hỏng mọi thứ, chứ chưa nói đến tăng năng suất hay doanh thu kỷ lục.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Vai trò -->
+  <div class="section" id="s2">
+    <div class="section-label">Vai trò Hân có thể đóng góp</div>
+    <p>Sau khi nhận trả lời của anh Tùng, em xin phép đưa ra 2 vai trò mà em đang kỳ vọng có thể tham gia cùng mọi người:</p>
+
+    <div class="role-block">
+      <div class="role-number">Vai trò 1</div>
+      <div class="role-title">Hỗ trợ chuyển đổi mô hình RIO sang Agent-First, AI-First</div>
+      <span class="role-tag">tạm gọi</span>
+      <p>Cái neo đầu tiên của em khi viết mail này là RIO hiện tại — tổ chức mà mọi người đã dày công xây dựng, đang tạo ra dòng tiền thật, và hoàn toàn có thể trở thành phiên bản mạnh hơn của chính nó với AI Agents.</p>
+      <p>Không cần đập đi xây lại. Chỉ cần từng người trong team dần trở thành người điều phối thay vì người thực thi — và cả RIO sẽ vận hành ở một level khác hẳn.</p>
+      <p>Mọi người gắn bó lâu dài với RIO chắc vẫn còn nhớ — chúng ta learning by doing, mỗi leader được trao vị trí rồi tự bước đi với nó. Loay hoay một hồi rồi tất cả đều tìm ra cách của riêng mình, tự tỏa sáng theo cách riêng. Sắp tới cũng sẽ như vậy thôi — chỉ là lần này mỗi người sẽ có thêm một đội agents đi cùng.</p>
+      <p>Em sẽ không tham gia vận hành hàng ngày — vai trò của em là người audit phía sau. Cụ thể hơn: em sẽ nhìn vào cách dữ liệu đang chạy trong tổ chức, map lại những gì đang xảy ra thật sự so với những gì mọi người nghĩ đang xảy ra, rồi từ đó đề xuất chỗ nào AI Agent có thể vào thay thế hoặc hỗ trợ hiệu quả nhất. Không phải làm thay — mà giúp mọi người nhìn thấy rõ hơn để tự quyết định.</p>
+      <div class="options">
+        <div class="option-item">
+          <div class="option-label">Option 1 · Pilot trước</div>
+          <p>Nếu mọi người chưa hình dung rõ AI transformation trông như thế nào trong thực tế của RIO — cần một pilot khoảng 3–6 tháng: shadow một người đang vận hành trực tiếp, quan sát toàn bộ workflow thật — xử lý mail, hệ thống đang dùng, data và báo cáo flow ra sao, team họp thế nào, lưu trữ tri thức ở đâu.</p>
+        </div>
+        <div class="option-item">
+          <div class="option-label">Option 2 · Pilot song song với vẽ bản đồ</div>
+          <p>Data thu được từ pilot đồng thời là nguyên liệu để vẽ bản đồ chuyển đổi toàn công ty — không phải chờ pilot xong mới bắt đầu nghĩ đến roadmap.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-block">
+      <div class="role-number">Vai trò 2</div>
+      <div class="role-title">Tham gia các dự án startup với vai trò tư vấn Architecture</div>
+      <span class="role-tag">tạm gọi</span>
+      <p>Như anh Tùng chia sẻ thì các dự án vẫn đang ở giai đoạn xây nền tảng. Em nghĩ đây là lúc mình có thể đóng góp sớm nhất — vì <strong>kiến trúc sai từ đầu thì càng đi xa càng khó sửa.</strong></p>
+      <p>Từ kinh nghiệm xây hệ thống vận hành cho doanh nghiệp lớn và các chương trình đào tạo AI cho nhân sự, em tin những nguyên lý cơ bản đó không thay đổi theo quy mô. Và em muốn được mang nó vào các dự án mà anh đang build — nếu có chỗ cho góc nhìn đó.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Cách làm việc -->
+  <div class="section" id="s3">
+    <div class="section-label">Cách Hân làm việc</div>
+    <h2>Constraint chung cho cả 2 vai trò</h2>
+    <p>Em vừa muốn được làm việc cùng mọi người, cùng mang lại giá trị — nhưng cũng muốn giữ cuộc sống hiện tại không quá xáo trộn. Nên em muốn chia sẻ thẳng từ đầu để mọi người có thể tìm ra model làm việc phù hợp bền vững khi có thêm em và giá trị của em.</p>
+    <div class="constraint-grid">
+      <div class="constraint-item">
+        <div class="constraint-icon">🌏</div>
+        <div class="constraint-text">Remote hoàn toàn</div>
+      </div>
+      <div class="constraint-item">
+        <div class="constraint-icon">📧</div>
+        <div class="constraint-text">Email + họp online</div>
+      </div>
+      <div class="constraint-item">
+        <div class="constraint-icon">⏱</div>
+        <div class="constraint-text">Tối đa 3–5h / tuần</div>
+      </div>
+      <div class="constraint-item">
+        <div class="constraint-icon">📊</div>
+        <div class="constraint-text">Data-driven decisions</div>
+      </div>
+    </div>
+    <p>Em không thể hỗ trợ instant hàng ngày hay giải quyết trực tiếp một task on-person. Nếu team cần người ở đó ngay và luôn — em không phải người đó. Điều này có thể khác với cách làm việc hồi em còn ở Việt Nam, rất mong mọi người hiểu.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Lời kết -->
+  <div class="section closing" id="s4">
+    <div class="section-label">Lời kết</div>
+    <p>Chắc mọi người còn nhớ hồi Nguyệt Anh mới vào RIO và em đang làm lại quy trình lúc đó. Chúng ta cũng đã loay hoay một hồi — rồi tất cả đều tìm ra cách đi của mình.</p>
+    <p>Lần này cũng vậy thôi. Em quay lại với một thứ mà trước đây cả em lẫn RIO chưa từng có — và em tin nếu chúng ta sẵn sàng ngồi xuống cùng nhau, chúng ta sẽ tự vẽ ra được bản đồ mà đi.</p>
+    <span class="closing-final">Em vẫn dõi theo — mọi người đang đi, em cũng đang đi. Biết đâu lần này chúng ta lại đi được một đoạn cùng nhau.</span>
+    <p class="sign-name">Hân</p>
+    <div class="sign-off">Gửi với sự chân thành · Tháng 4, 2026</div>
+  </div>
+
+</div>
+
+<script>
+  const progress = document.getElementById('progress');
+  const dots = document.querySelectorAll('.nav-dot');
+  const sections = ['s0','s1','s2','s3','s4'].map(id => document.getElementById(id));
+
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    progress.style.width = pct + '%';
+    sections.forEach((s, i) => {
+      if (!s) return;
+      const r = s.getBoundingClientRect();
+      if (r.top <= window.innerHeight / 2 && r.bottom >= window.innerHeight / 2) {
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[i]) dots[i].classList.add('active');
+      }
+    });
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      if (sections[i]) sections[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
